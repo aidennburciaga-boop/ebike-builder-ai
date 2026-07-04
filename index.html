@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>E-Bike Builder AI — Rate &amp; Upgrade Your Electric Bike</title>
+<meta name="description" content="Enter your e-bike specs and get an AI-style performance rating, weakness analysis, and a personalized upgrade plan for any budget." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=2" />
+</head>
+<body>
+
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-orb orb-1" aria-hidden="true"></div>
+<div class="bg-orb orb-2" aria-hidden="true"></div>
+<div id="scrollProgress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#hero" class="brand">
+      <span class="brand-bolt">⚡</span>
+      <span class="brand-text">E-BIKE BUILDER <span class="accent">AI</span></span>
+    </a>
+    <nav class="main-nav" id="mainNav">
+      <a href="#part-finder">Scan</a>
+      <a href="#dashboard-section">Dashboard</a>
+      <a href="#upgrade-section">Upgrades</a>
+      <a href="#style-section">Style</a>
+      <a href="#cosmetic-section">Cosmetics</a>
+      <a href="#leaderboard-section">Leaderboard</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">☰</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section id="hero" class="hero">
+    <div class="hero-3d" aria-hidden="true">
+      <div class="gyro">
+        <div class="gyro-ring gyro-ring-1"></div>
+        <div class="gyro-ring gyro-ring-2"></div>
+        <div class="gyro-ring gyro-ring-3"></div>
+        <div class="gyro-core">⚡</div>
+      </div>
+    </div>
+    <div class="container hero-inner">
+      <div class="hero-tag">PERFORMANCE INTELLIGENCE FOR ELECTRIC BIKES</div>
+      <h1 class="hero-title">Know exactly<br/>how good your <span class="accent">e-bike</span> really is.</h1>
+      <p class="hero-sub">Snap a photo. Get an instant AI performance rating, weakness breakdown, and a personalized upgrade &amp; style plan — built for any budget.</p>
+      <div class="hero-cta">
+        <a href="#part-finder" class="btn btn-primary">📸 Scan My Bike</a>
+        <a href="#how-it-works" class="btn btn-ghost">How it works</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><span class="hero-stat-num">25+</span><span class="hero-stat-label">Supported Platforms</span></div>
+        <div class="hero-stat"><span class="hero-stat-num">5</span><span class="hero-stat-label">Performance Metrics</span></div>
+        <div class="hero-stat"><span class="hero-stat-num">30+</span><span class="hero-stat-label">Upgrade Options</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI SCAN — THE ENTRY POINT -->
+  <section id="part-finder" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">STEP 01</span>
+        <h2>Snap It. Scan It. <span class="accent">Get What You Need.</span></h2>
+        <p class="section-desc">Take a photo of your bike — the AI scans it, confirms your build, and creates your full performance analysis, upgrade plan, and style report.</p>
+      </div>
+
+      <div class="finder-grid">
+        <div class="panel">
+          <div id="finderZone" class="drop-zone">
+            <input type="file" id="finderInput" accept="image/*" hidden />
+            <input type="file" id="finderCameraInput" accept="image/*" capture="environment" hidden />
+            <div id="finderZoneEmpty" class="drop-zone-empty">
+              <div class="drop-zone-icon">📸</div>
+              <p><strong>Take a photo</strong> or drop one here</p>
+              <p class="drop-zone-hint">The AI scans it right on your device</p>
+            </div>
+            <img id="finderPreview" class="photo-preview hidden" alt="Bike photo to scan" />
+            <div id="scanOverlay" class="scan-overlay hidden">
+              <div class="scan-line"></div>
+              <div class="scan-corners"></div>
+              <div class="scan-status">AI SCANNING<span class="scan-dots"></span></div>
+            </div>
+          </div>
+          <div class="upload-actions">
+            <button type="button" id="finderCameraBtn" class="btn btn-ghost">📸 Take a Photo</button>
+            <button type="button" id="finderScanBtn" class="btn btn-primary" disabled>⚡ Scan My Bike</button>
+          </div>
+        </div>
+
+        <div class="panel finder-result-panel">
+          <div id="finderIdle" class="style-placeholder">
+            <div class="drop-zone-icon">🤖</div>
+            <p>Snap a photo and hit <strong>Scan My Bike</strong>.<br/>The AI will identify your build and create your full analysis.</p>
+          </div>
+          <div id="finderFlow" class="hidden">
+            <div id="finderDetected" class="finder-detected"></div>
+
+            <div id="finderConfirm" class="finder-confirm">
+              <h3 class="finder-question">How do you ride?</h3>
+              <div class="confirm-grid">
+                <div class="field confirm-wide hidden" id="modelFieldWrap">
+                  <label for="bikeModel">Bike Model</label>
+                  <select id="bikeModel"></select>
+                </div>
+                <div class="field confirm-wide">
+                  <label>Riding Style</label>
+                  <div class="style-picker" id="ridingStylePicker">
+                    <button type="button" class="style-opt active" data-style="street">🏙️ Street</button>
+                    <button type="button" class="style-opt" data-style="offroad">⛰️ Off-Road</button>
+                    <button type="button" class="style-opt" data-style="racing">🏁 Racing</button>
+                    <button type="button" class="style-opt" data-style="commuting">🚦 Commuting</button>
+                  </div>
+                  <input type="hidden" id="ridingStyle" value="street" />
+                </div>
+              </div>
+              <button type="button" id="buildAnalysisBtn" class="btn btn-primary" style="width:100%; margin-top:1.1rem;">⚡ Build Full Analysis</button>
+            </div>
+
+            <h3 class="finder-question">Need a specific part?</h3>
+            <div id="partChips" class="part-chips"></div>
+            <div id="partResult"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <div id="results" class="hidden">
+
+    <!-- DASHBOARD -->
+    <section id="dashboard-section" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">STEP 02</span>
+          <h2>Build Score Dashboard</h2>
+          <p class="section-desc" id="bikeSummaryLine">Your performance breakdown.</p>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="panel score-ring-panel">
+            <div class="score-ring-wrap">
+              <canvas id="overallRingChart" width="220" height="220"></canvas>
+              <div class="score-ring-center">
+                <span id="overallScoreNum">0</span>
+                <span class="score-ring-sub">OVERALL</span>
+              </div>
+            </div>
+            <div id="overallGrade" class="overall-grade">—</div>
+          </div>
+
+          <div class="panel bars-panel">
+            <div class="score-bar" data-metric="power">
+              <div class="score-bar-label"><span>Power</span><span class="score-bar-val">0</span></div>
+              <div class="score-bar-track"><div class="score-bar-fill"></div></div>
+            </div>
+            <div class="score-bar" data-metric="speed">
+              <div class="score-bar-label"><span>Speed</span><span class="score-bar-val">0</span></div>
+              <div class="score-bar-track"><div class="score-bar-fill"></div></div>
+            </div>
+            <div class="score-bar" data-metric="range">
+              <div class="score-bar-label"><span>Range</span><span class="score-bar-val">0</span></div>
+              <div class="score-bar-track"><div class="score-bar-fill"></div></div>
+            </div>
+            <div class="score-bar" data-metric="handling">
+              <div class="score-bar-label"><span>Handling</span><span class="score-bar-val">0</span></div>
+              <div class="score-bar-track"><div class="score-bar-fill"></div></div>
+            </div>
+          </div>
+
+          <div class="panel radar-panel">
+            <div class="chart-box"><canvas id="radarChart"></canvas></div>
+          </div>
+        </div>
+
+        <div class="panel weakness-panel">
+          <h3 class="panel-title">⚠ Weakness Analysis</h3>
+          <div id="weaknessList" class="weakness-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUDGET + UPGRADE PLAN -->
+    <section id="upgrade-section" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">STEP 03</span>
+          <h2>Your Upgrade Budget</h2>
+          <p class="section-desc">Pick a budget and we'll build the highest-value performance plan for your bike.</p>
+        </div>
+
+        <div class="budget-picker" id="budgetPicker">
+          <button type="button" class="budget-opt" data-budget="100">$100</button>
+          <button type="button" class="budget-opt" data-budget="250">$250</button>
+          <button type="button" class="budget-opt active" data-budget="500">$500</button>
+          <button type="button" class="budget-opt" data-budget="1000">$1,000</button>
+          <button type="button" class="budget-opt" data-budget="2000">$2,000+</button>
+        </div>
+
+        <div class="section-head" style="margin-top:3rem;">
+          <span class="section-kicker">PLAN</span>
+          <h2>Personalized Upgrade Plan</h2>
+          <p class="section-desc">👆 Tap any upgrade to add or remove it — your totals and before/after update live.</p>
+        </div>
+        <div id="upgradePlanSummary" class="upgrade-plan-summary panel"></div>
+        <div id="upgradeCards" class="upgrade-cards"></div>
+
+        <div class="section-head" style="margin-top:3.5rem;">
+          <span class="section-kicker">RESULT</span>
+          <h2>Before &amp; After</h2>
+          <p class="section-desc">Projected performance if you apply the recommended plan.</p>
+        </div>
+        <div class="panel">
+          <div class="chart-box"><canvas id="beforeAfterChart"></canvas></div>
+        </div>
+        <div class="compare-table" id="compareTable"></div>
+      </div>
+    </section>
+
+    <!-- STYLE RATING -->
+    <section id="style-section" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">STEP 04</span>
+          <h2>Style Rating</h2>
+          <p class="section-desc">Your scanned photo is already loaded — hit Analyze Style, or upload a different shot.</p>
+        </div>
+
+        <div class="style-grid">
+          <div class="panel upload-panel">
+            <div id="dropZone" class="drop-zone">
+              <input type="file" id="photoInput" accept="image/*" hidden />
+              <div id="dropZoneEmpty" class="drop-zone-empty">
+                <div class="drop-zone-icon">📷</div>
+                <p><strong>Drop a photo</strong> or click to upload</p>
+                <p class="drop-zone-hint">JPG or PNG — analyzed locally in your browser</p>
+              </div>
+              <img id="photoPreview" class="photo-preview hidden" alt="Uploaded bike preview" />
+            </div>
+            <button type="button" id="analyzePhotoBtn" class="btn btn-primary" style="width:100%; margin-top:1rem;" disabled>Analyze Style</button>
+          </div>
+
+          <div class="panel style-result-panel">
+            <div class="chart-box hidden" id="styleChartBox"><canvas id="styleRadarChart"></canvas></div>
+            <div id="styleScoreList" class="style-score-list"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- COSMETIC UPGRADES -->
+    <section id="cosmetic-section" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">STEP 05</span>
+          <h2>Cosmetic Upgrade Suggestions</h2>
+          <p class="section-desc">Style upgrades that fit your selected budget.</p>
+        </div>
+        <div id="cosmeticCards" class="cosmetic-cards"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- PUBLIC STYLE LEADERBOARD -->
+  <section id="leaderboard-section" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">PUBLIC SCOREBOARD</span>
+        <h2>Best Looking Bikes <span class="accent">Leaderboard</span></h2>
+        <p class="section-desc">Every rider who scans their bike and posts a style score lands here — for everyone to see. Think your build can top the board?</p>
+      </div>
+      <div id="leaderboardList" class="leaderboard panel"></div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how-it-works" class="section how-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">HOW IT WORKS</span>
+        <h2>From a photo to a full build plan in seconds</h2>
+      </div>
+      <div class="how-grid">
+        <div class="how-card panel tilt">
+          <div class="how-num">01</div>
+          <h3>Snap a Photo</h3>
+          <p>Take a picture of your bike — the AI scans it and confirms your platform: Talaria, Surron, Tuttio, Yozma, E Ride Pro, Rawrr, or custom.</p>
+        </div>
+        <div class="how-card panel tilt">
+          <div class="how-num">02</div>
+          <h3>Get Scored</h3>
+          <p>Power, speed, range, handling and overall performance rated out of 100, with weaknesses called out.</p>
+        </div>
+        <div class="how-card panel tilt">
+          <div class="how-num">03</div>
+          <h3>Set a Budget</h3>
+          <p>From $100 to $2,000+, get a ranked, value-optimized upgrade plan with projected gains.</p>
+        </div>
+        <div class="how-card panel tilt">
+          <div class="how-num">04</div>
+          <h3>Find Any Part</h3>
+          <p>Tell the AI what part you want — it sends you exactly where you need to go, on the site or online.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="brand">
+      <span class="brand-bolt">⚡</span>
+      <span class="brand-text">E-BIKE BUILDER <span class="accent">AI</span></span>
+    </div>
+    <p class="footer-note">All ratings are generated locally in your browser using performance heuristics — an engineering estimate, not a dyno-verified measurement. Always upgrade responsibly and follow your local e-bike laws.</p>
+    <a class="btn btn-ghost" href="/phone.html">📱 Use on Your Phone</a>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="js/data.js?v=2"></script>
+<script src="js/scoring.js?v=2"></script>
+<script src="js/upgrades.js?v=2"></script>
+<script src="js/styleRating.js?v=2"></script>
+<script src="js/bikeid.js?v=2"></script>
+<script src="js/partFinder.js?v=2"></script>
+<script src="js/leaderboard.js?v=2"></script>
+<script src="js/effects.js?v=2" defer></script>
+<script src="js/charts.js?v=2"></script>
+<script src="js/app.js?v=2"></script>
+</body>
+</html>

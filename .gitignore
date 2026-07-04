@@ -1,0 +1,12 @@
+# Training / dev assets — not needed to run the site
+refs/
+test_imgs/
+tools/
+contact.html
+embed-builder.html
+eval.html
+
+# Live data — created fresh on the server
+leaderboard.json
+
+.DS_Store
